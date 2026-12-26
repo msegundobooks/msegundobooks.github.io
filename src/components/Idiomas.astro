@@ -1,0 +1,11 @@
+---
+import { t } from '../i18n'; const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> };
+---
+<nav class="idiomas" aria-label={t[idioma].cambiar}>
+  <a href={urls.es} hreflang="es" lang="es" aria-label="Español" aria-current={idioma === 'es' ? 'true' : undefined}>ES</a><a href={urls.en} hreflang="en" lang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
+</nav>
+<style>
+.idiomas{display:flex;border:1.5px solid var(--linea);border-radius:999px;background:#fff;padding:3px}
+a{min-width:44px;min-height:38px;display:grid;place-items:center;border-radius:999px;text-decoration:none;font:600 15px var(--titulo)}
+a[aria-current]{background:var(--salvia);color:var(--oscuro)}
+</style>

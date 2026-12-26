@@ -1,0 +1,21 @@
+---
+import { t } from '../i18n'; import { url } from '../i18n/rutas'; import { redes, correo } from '../data/redes'; import Idiomas from './Idiomas.astro';
+const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
+---
+<footer><div class="ancho">
+  <div class="arriba">
+    <div><b>M. Segundo</b><p>{x.descriptor}</p><p class="lema">{x.hero.lema}</p><p><a href={'mailto:' + correo}>{correo}</a></p><Idiomas {idioma} {urls} /></div>
+    <ul>{(['inicio', 'libros', 'personajes', 'autora', 'contacto'] as const).map(k => <li><a href={url(k, idioma)}>{x.menu[k]}</a></li>)}</ul>
+    <ul>{redes.map(r => <li><a href={r.url} rel="me noopener" data-goatcounter-click={`click_social-${r.id}`} data-goatcounter-title={r.nombre}>{r.nombre}</a></li>)}</ul>
+    <ul>{(['aviso', 'privacidad', 'cookies'] as const).map(k => <li><a href={url(k, idioma)}>{x.legal[k]}</a></li>)}</ul>
+  </div>
+  <p class="abajo">© 2026 M. Segundo. {x.derechos} {x.ia}</p>
+</div></footer>
+<style>
+footer{background:var(--carbon);color:#F7F1E7;padding-block:60px 36px;font-size:16.5px}b{font:600 26px var(--titulo)}
+.arriba{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px}.arriba p{margin:4px 0}.arriba :global(.idiomas){width:max-content;margin-top:16px;color:var(--carbon)}
+ul{list-style:none;margin:0;padding:0}li a,p a{display:inline-flex;align-items:center;min-height:38px;text-decoration:none}li a:hover,p a:hover{text-decoration:underline}
+.lema{font:500 17px/1.4 var(--titulo);margin-top:14px}
+.abajo{margin-top:40px;padding-top:22px;border-top:1px solid rgb(247 241 231/.3);font-size:15px;max-width:none}
+@media(max-width:820px){.arriba{grid-template-columns:repeat(2,minmax(0,1fr))}.arriba>div{grid-column:1/-1}}
+</style>

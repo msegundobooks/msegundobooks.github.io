@@ -1,0 +1,36 @@
+---
+import '@fontsource/fredoka/latin-500.css'; import '@fontsource/fredoka/latin-600.css';
+import '@fontsource/nunito-sans/latin-400.css'; import '@fontsource/nunito-sans/latin-700.css';
+import f1 from '@fontsource/fredoka/files/fredoka-latin-600-normal.woff2?url';
+import f2 from '@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import '../data/validar';
+import { getImage } from 'astro:assets';
+import type { Idioma, Texto } from '../data/tipos';
+import { t, img } from '../i18n';
+import { codigo } from '../data/medicion';
+import Cabecera from '../components/Cabecera.astro'; import Pie from '../components/Pie.astro';
+interface Props { idioma: Idioma; urls: Texto; titulo: string; descripcion: string; imagen?: string; datos?: object[]; activa?: string; indexar?: boolean }
+const { idioma, urls, titulo, descripcion, imagen = 'marca/heroe.jpg', datos = [], activa, indexar = true } = Astro.props;
+const abs = (u: string) => new URL(u, Astro.site).href;
+const og = await getImage({ src: img(imagen), width: 1200, format: 'jpg' });
+const ld = [{ '@type': 'Organization', '@id': abs('/#marca'), name: 'M. Segundo', url: abs('/'), logo: abs('/favicon.png'), sameAs: (await import('../data/redes')).redes.map(r => r.url) }, ...datos];
+---
+<!doctype html>
+<html lang={idioma}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title><meta name="description" content={descripcion}>
+{indexar ? <><link rel="canonical" href={abs(urls[idioma])}><link rel="alternate" hreflang="es" href={abs(urls.es)}><link rel="alternate" hreflang="en" href={abs(urls.en)}><link rel="alternate" hreflang="x-default" href={abs(urls.es)}></> : <meta name="robots" content="noindex">}
+<meta property="og:site_name" content="M. Segundo"><meta property="og:type" content="website"><meta property="og:title" content={titulo}><meta property="og:description" content={descripcion}><meta property="og:url" content={abs(urls[idioma])}><meta property="og:image" content={abs(og.src)}><meta property="og:locale" content={idioma === 'es' ? 'es_ES' : 'en_US'}><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="theme-color" content="#F7F1E7">
+<link rel="preload" as="font" type="font/woff2" href={f1} crossorigin><link rel="preload" as="font" type="font/woff2" href={f2} crossorigin>
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')} />
+</head>
+<body>
+<a class="saltar" href="#contenido">{t[idioma].saltar}</a>
+<Cabecera {idioma} {urls} {activa} />
+<main id="contenido"><slot /></main>
+<Pie {idioma} {urls} />
+{codigo && <script is:inline async data-goatcounter={`https://${codigo}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
+</body></html>

@@ -1,0 +1,8 @@
+---
+import { redes } from '../data/redes';
+---
+<ul class="redes">{redes.map(r => <li><a href={r.url} rel="me noopener" data-goatcounter-click={`click_social-${r.id}`} data-goatcounter-title={r.nombre}>{r.nombre}</a></li>)}</ul>
+<style>
+ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:12px}
+a{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--carbon);border-radius:999px;text-decoration:none;font:600 17px var(--titulo);color:var(--oscuro)}a:hover{background:rgb(89 72 61/.08)}
+</style>

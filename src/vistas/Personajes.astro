@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets'; import Base from '../layouts/Base.astro'; import { t, img } from '../i18n'; import { url } from '../i18n/rutas'; import { personajes } from '../data/personajes';
+const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
+---
+<Base {idioma} {urls} titulo={x.personajes.t + ' | M. Segundo'} descripcion={x.personajes.d} activa="personajes">
+  <div class="ancho sec arriba"><h1>{x.personajes.t}</h1><p class="intro">{x.personajes.p}</p></div>
+  {personajes.map(p => <section id={p.id} class={'p ' + p.id}><div class="ancho"><Image class="color" src={img(p.retrato)} alt={p.nombre} widths={[320, 560]} sizes="(max-width:760px) 60vw, 380px" /><div><h2>{p.nombre}</h2><p class="frase">{p.frase[idioma]}</p><p>{p.texto[idioma]}</p><p class="busca">{p.busca[idioma]}</p></div><Image class="linea" src={img(p.linea)} alt="" widths={[260, 420]} sizes="240px" /></div></section>)}
+  <section class="sec fin"><div class="ancho"><h2>{x.personajes.cta}</h2><div class="acciones"><a class="boton fuerte" href={url('libros', idioma)}>{x.personajes.a}</a></div></div></section>
+</Base>
+<style>
+.arriba{padding-bottom:clamp(36px,4vw,56px)}
+.p{padding-block:clamp(36px,5vw,70px);scroll-margin-top:78px}.barnaby{background:var(--salvia-claro)}.bruno{background:#F6E3DA}.bella{background:#E5EDF0}.chispa{background:#F5EDD3}
+.p>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,4.5vw,68px);align-items:center}
+.color{width:100%;max-width:380px;border-radius:50%;border:7px solid #fff}.linea{max-height:300px;width:auto;margin-inline:auto}
+.frase{font:500 22px/1.35 var(--titulo);color:var(--oscuro);margin:8px 0 14px}.busca{margin-top:14px;font-weight:700}
+.fin{text-align:center}.fin .acciones{justify-content:center}
+@media(max-width:760px){.p>div{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.p>div>div{grid-column:1/-1}.linea{grid-row:1;grid-column:2;max-height:190px;object-fit:contain}}
+</style>

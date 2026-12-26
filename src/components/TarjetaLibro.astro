@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets'; import { t, img } from '../i18n'; import { urlLibro } from '../i18n/rutas'; import { ediciones } from '../data/ediciones'; import type { Idioma, Libro } from '../data/tipos';
+const { libro: l, idioma, nivel = 'h3' } = Astro.props as { libro: Libro; idioma: Idioma; nivel?: 'h2' | 'h3' }; const x = t[idioma]; const H = nivel;
+const es = ediciones.filter(e => e.libro === l.id); const e = es.find(e => e.idioma === idioma) ?? es[0];
+---
+<article>
+  <Image src={img(e.portada)} alt="" widths={[360, 560, 900]} sizes="(max-width:760px) 88vw, 520px" quality={84} />
+  <div>
+    <p class="edad">{l.edad[idioma]}</p>
+    <H lang={l.idiomaTitulo[idioma] !== idioma ? l.idiomaTitulo[idioma] : undefined}>{l.titulo[idioma]}</H>
+    <p>{l.resumen[idioma]}</p>
+    <p class="idi">{!es.some(e => e.idioma === idioma) && x.ficha.soloEs ? x.ficha.soloEs : x.disponible + ' ' + es.map(e => idioma === 'es' ? x.idiomas[e.idioma].toLowerCase() : x.idiomas[e.idioma]).join(x.y)}</p>
+    <a class="boton fuerte" href={urlLibro(l.id, idioma)} aria-label={x.col.cta + ': ' + l.titulo[idioma]}>{x.col.cta}</a>
+  </div>
+</article>
+<style>
+article{background:#fff;border-radius:20px;box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+article>img{width:100%;aspect-ratio:1}
+article>div{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1}
+.edad{background:var(--mantequilla);color:var(--oscuro);border-radius:999px;padding:4px 14px;font:600 15.5px/1.5 var(--titulo)}
+.idi{font-weight:700;font-size:16px}.boton{margin-top:auto}
+</style>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import TarjetaLibro from '../components/TarjetaLibro.astro'; import { t } from '../i18n'; import { libros } from '../data/libros'; import { colecciones } from '../data/colecciones';
+const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
+---
+<Base {idioma} {urls} titulo={x.cat.t + ' | M. Segundo'} descripcion={x.cat.d} activa="libros">
+  <div class="ancho sec arriba"><h1>{x.cat.t}</h1><p class="intro">{x.cat.p}</p></div>
+  <div class="ancho cols">{colecciones.map(c => <section class={libros.filter(l => l.coleccion === c.id).length > 1 ? 'col varios' : 'col'} aria-labelledby={c.id}><div class="cab"><h2 id={c.id}>{c.nombre[idioma]}</h2><p class="intro">{c.texto[idioma]}</p></div>
+    <div class="dos">{libros.filter(l => l.coleccion === c.id).map(l => <TarjetaLibro libro={l} {idioma} />)}</div></section>)}</div>
+</Base>
+<style>.arriba{padding-bottom:clamp(36px,4vw,56px)}/* Una colección con un solo libro ocupa una columna; con dos o más, todo el ancho. */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,80px) clamp(24px,3.4vw,48px);padding-bottom:var(--aire)}.col{display:flex;flex-direction:column}.col .cab{margin-bottom:28px}.col .dos{flex:1}.varios{grid-column:1/-1}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,3.4vw,48px)}</style>

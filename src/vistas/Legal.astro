@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro'; import { t } from '../i18n'; import { codigo } from '../data/medicion';
+const { idioma, urls, vista } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string>; vista: 'aviso' | 'privacidad' | 'cookies' }; const x = t[idioma];
+// Con la medición activa, la página de privacidad la explica.
+const parrafos = x.textos[vista === 'privacidad' && codigo ? 'medicion' : vista];
+---
+<Base {idioma} {urls} titulo={x.legal[vista] + ' | M. Segundo'} descripcion={parrafos[0]}><div class="ancho sec"><h1>{x.legal[vista]}</h1>{parrafos.map(p => <p>{p}</p>)}</div></Base>
+<style>h1{margin-bottom:26px}p{margin-bottom:18px}</style>

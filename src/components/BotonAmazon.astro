@@ -1,0 +1,6 @@
+---
+import { t } from '../i18n'; import type { Edicion, Idioma } from '../data/tipos';
+const { edicion: e, idioma, ajena } = Astro.props as { edicion: Edicion; idioma: Idioma; ajena?: boolean };
+// Botón oscuro: es la acción principal de la web y debe destacar sobre cualquier fondo.
+---
+<a class="boton noche" href={e.url} rel="noopener" data-goatcounter-click={`click_amazon-${e.id}`} data-goatcounter-title={`Amazon: ${e.titulo}`}>{ajena && t[idioma].ficha.verEdicion ? t[idioma].ficha.verEdicion : t[idioma].ficha.comprar} {e.tienda}</a>

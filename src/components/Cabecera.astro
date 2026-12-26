@@ -1,0 +1,21 @@
+---
+import { t } from '../i18n'; import { url } from '../i18n/rutas'; import Idiomas from './Idiomas.astro';
+const { idioma, urls, activa } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string>; activa?: string };
+const x = t[idioma]; const m = ['inicio', 'libros', 'personajes', 'autora', 'contacto'] as const;
+---
+<header><div class="ancho fila">
+  <a class="marca" href={url('inicio', idioma)}><b>M. Segundo</b><span>{x.descriptor}</span></a>
+  <button class="abrir" type="button" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>{x.abrirMenu}</button>
+  <nav id="menu" aria-label={x.abrirMenu}>{m.map(k => <a href={url(k, idioma)} aria-current={activa === k ? 'page' : undefined}>{x.menu[k]}</a>)}</nav>
+  <Idiomas {idioma} {urls} />
+</div></header>
+<style>
+header{background:var(--marfil);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--linea)}
+.fila{display:flex;align-items:center;gap:12px 28px;min-height:78px}
+.marca{text-decoration:none;margin-right:auto;line-height:1.15}.marca b{display:block;font:600 26px/1.1 var(--titulo);color:var(--oscuro)}.marca span{font-size:13.5px}
+#menu{display:flex;gap:4px}#menu a{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;text-decoration:none;font:500 17px var(--titulo)}#menu a:hover{background:rgb(89 72 61/.07)}#menu a[aria-current]{background:var(--salvia-claro);color:var(--oscuro)}
+.abrir{display:none;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:inherit;font:600 16px var(--titulo);cursor:pointer;padding:0 6px}
+@media(max-width:1020px){.fila{flex-wrap:wrap;padding-block:12px;gap:10px 14px;min-height:0}:global(.js) .abrir{display:inline-flex}.fila :global(.idiomas){order:1}.abrir{order:2}#menu{order:3;width:100%;flex-wrap:wrap}:global(.js) #menu{display:none;flex-direction:column;padding-bottom:8px}:global(.js) #menu.ver{display:flex}#menu a{font-size:19px}}
+@media(max-width:400px){.marca span{display:none}}
+</style>
+<script is:inline>document.documentElement.classList.add('js');(()=>{const b=document.querySelector('.abrir'),m=document.getElementById('menu');b.onclick=()=>b.setAttribute('aria-expanded',m.classList.toggle('ver'));addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('ver')){m.classList.remove('ver');b.setAttribute('aria-expanded',false);b.focus()}})})()</script>

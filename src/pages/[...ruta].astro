@@ -1,0 +1,13 @@
+---
+import { paginas } from '../i18n/rutas'; import type { Idioma } from '../data/tipos';
+import Inicio from '../vistas/Inicio.astro'; import Libros from '../vistas/Libros.astro'; import Libro from '../vistas/Libro.astro'; import Personajes from '../vistas/Personajes.astro'; import Autora from '../vistas/Autora.astro'; import Contacto from '../vistas/Contacto.astro'; import Legal from '../vistas/Legal.astro';
+export const getStaticPaths = () => paginas.flatMap(p => (['es', 'en'] as Idioma[]).map(idioma => ({ params: { ruta: p.urls[idioma].slice(1, -1) }, props: { ...p, idioma } })));
+const { vista, idioma, urls, libro } = Astro.props;
+---
+{vista === 'inicio' && <Inicio {idioma} {urls} />}
+{vista === 'libros' && <Libros {idioma} {urls} />}
+{vista === 'libro' && <Libro {idioma} {urls} libro={libro!} />}
+{vista === 'personajes' && <Personajes {idioma} {urls} />}
+{vista === 'autora' && <Autora {idioma} {urls} />}
+{vista === 'contacto' && <Contacto {idioma} {urls} />}
+{(vista === 'aviso' || vista === 'privacidad' || vista === 'cookies') && <Legal {idioma} {urls} {vista} />}

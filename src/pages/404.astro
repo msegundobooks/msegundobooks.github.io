@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import { t } from '../i18n';
+---
+<Base idioma="es" urls={{ es: '/es/', en: '/en/' }} titulo="404 | M. Segundo" descripcion={t.es.no.t} indexar={false}><div class="ancho sec"><h1>{t.es.no.t}</h1><p class="intro">{t.es.no.p}</p><div class="acciones"><a class="boton fuerte" href="/es/">{t.es.no.a}</a><a class="boton suave" href="/en/" lang="en">{t.en.no.a}</a></div></div></Base>

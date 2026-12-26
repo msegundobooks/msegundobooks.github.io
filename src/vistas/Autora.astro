@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets'; import Base from '../layouts/Base.astro'; import { t, img } from '../i18n'; import { url } from '../i18n/rutas'; import { autoraAmazon } from '../data/redes';
+const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
+---
+<Base {idioma} {urls} titulo={x.autora.t} descripcion={x.autora.d} activa="autora" imagen="marca/autora.jpg">
+  <div class="ancho sec a"><Image src={img('marca/autora.jpg')} alt={x.autora.alt} widths={[400, 700, 1100]} sizes="(max-width:820px) 80vw, 480px" loading="eager" />
+    <div><h1>{x.autora.t}</h1>{x.autora.p.map(p => <p>{p}</p>)}<div class="acciones"><a class="boton fuerte" href={url('libros', idioma)}>{x.hero.a}</a><a class="boton suave" href={autoraAmazon} rel="noopener">{x.autora.amazon}</a></div></div></div>
+</Base>
+<style>.a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,90px);align-items:start}.a>img{border-radius:24px;border:1px solid var(--linea)}h1{margin-bottom:22px}p{margin-bottom:18px}p:first-of-type{font-size:20.5px}
+@media(min-width:821px){.a>img{position:sticky;top:110px}}@media(max-width:820px){.a{grid-template-columns:minmax(0,1fr)}.a>img{width:min(78vw,340px)}}</style>

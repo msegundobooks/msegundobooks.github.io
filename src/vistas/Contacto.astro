@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Redes from '../components/Redes.astro'; import { t, img } from '../i18n'; import { correo } from '../data/redes';
+const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
+---
+<Base {idioma} {urls} titulo={x.contacto.t + ' | M. Segundo'} descripcion={x.contacto.d} activa="contacto">
+  <div class="ancho sec c"><div><h1>{x.contacto.t}</h1><p class="intro">{x.contacto.p}</p><p class="correo"><a href={'mailto:' + correo}>{correo}</a></p><p>{x.contacto.pedido}</p><h2>{x.contacto.redes}</h2><Redes /></div>
+  <Image src={img('personajes/chispa-recorte.png')} alt="" widths={[360, 690]} sizes="(max-width:820px) 50vw, 340px" /></div>
+</Base>
+<style>.c{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}.c>img{width:min(100%,340px);margin-inline:auto}.correo{font:600 clamp(20px,2.4vw,30px) var(--titulo);margin:26px 0;overflow-wrap:anywhere}h2{font-size:26px;margin-top:44px}
+@media(max-width:820px){.c{grid-template-columns:minmax(0,1fr)}.c>img{width:180px;order:-1;margin:0}}</style>

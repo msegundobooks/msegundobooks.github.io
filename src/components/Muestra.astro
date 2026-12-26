@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets'; import { t, img } from '../i18n'; import type { Idioma, Muestra } from '../data/tipos';
+const { muestra: m, idioma } = Astro.props as { muestra: Muestra; idioma: Idioma }; const x = t[idioma]; const nom = idioma === 'es' ? x.idiomas[m.idioma].toLowerCase() : x.idiomas[m.idioma];
+---
+<div class="muestra">
+  <Image src={img(m.previa)} alt="" widths={[420, 640, 1000]} sizes="(max-width:800px) 88vw, 540px" />
+  <div><h2>{x.ficha.muestra}</h2><p class="intro">{x.ficha.muestraP}</p>
+  <p class="dat">{m.laminas} {x.ficha.dibujos} · PDF {x.ficha.muestraIdioma} {nom}, {m.paginas} {x.ficha.paginas}. {x.ficha.sinRegistro}</p>
+  <div class="acciones"><a class="boton suave" href={m.pdf} download data-goatcounter-click={`download_sample-${m.libro}-${m.idioma}`} data-goatcounter-title={`Muestra: ${m.libro} (${m.idioma})`}>{x.ficha.descargar}</a></div></div>
+</div>
+<style>
+.muestra{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);align-items:center}.dat{margin-top:16px;font-weight:700;font-size:16.5px}
+@media(max-width:800px){.muestra{grid-template-columns:minmax(0,1fr)}}
+</style>
