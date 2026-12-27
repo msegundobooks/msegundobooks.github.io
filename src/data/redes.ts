@@ -1,5 +1,6 @@
 export const correo = 'msegundo.books@gmail.com';
-export const autoraAmazon = 'https://www.amazon.com/author/msegundo';
+/** Página de autora en Amazon: cada idioma de la web lleva a su tienda. */
+export const autoraAmazon = { es: 'https://www.amazon.es/stores/M.-Segundo/author/B0HTC6SKQY', en: 'https://www.amazon.com/author/msegundo' };
 // YouTube: añade aquí su línea cuando el canal exista.
 export const redes = [
   { id: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/msegundo_books/' },
