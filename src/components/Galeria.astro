@@ -2,11 +2,12 @@
 // Galería ampliable. Sin JavaScript, cada dibujo se abre como imagen.
 import { Image, getImage } from 'astro:assets'; import { t, img } from '../i18n'; import type { Idioma } from '../data/tipos';
 const { imagenes, idioma, libro } = Astro.props as { imagenes: { imagen: string; alt: Record<Idioma, string>; pie?: string; url?: string }[]; idioma: Idioma; libro: string }; const x = t[idioma].ficha;
-const g = await Promise.all(imagenes.map(async i => ({ ...i, grande: (await getImage({ src: img(i.imagen), width: 1300, format: 'webp', quality: 82 })).src })));
+const g = await Promise.all(imagenes.map(async i => ({ ...i, grande: (await getImage({ src: img(i.imagen), width: 1000, format: 'webp', quality: 82 })).src })));
 ---
-<ul class="galeria">{g.map(i => <li><a href={i.grande} data-goatcounter-click={`view_gallery-${libro}`} data-goatcounter-title={`Interior: ${libro}`} data-alt={i.alt[idioma]}><Image src={img(i.imagen)} alt={i.alt[idioma]} widths={[320, 520, 780]} sizes="(max-width:700px) 44vw, 370px" quality={80} /><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>)}</ul>
+<ul class="galeria">{g.map(i => <li><a href={i.grande} data-goatcounter-click={`view_gallery-${libro}`} data-goatcounter-title={`Interior: ${libro}`} data-alt={i.alt[idioma]}><Image src={img(i.imagen)} alt={i.alt[idioma]} widths={[320, 520, 780]} sizes="(max-width:700px) 88vw, 370px" quality={80} /><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>)}</ul>
 <dialog aria-label={x.dentro}>
-  <figure><img alt="" width="1300" height="1300"><figcaption></figcaption></figure>
+  <figure><img alt="" width="1000" height="1140"><figcaption></figcaption></figure>
+  <div class="compra-g"><slot /></div>
   <div><button type="button" data-ir="-1">{x.ant}</button><button type="button" data-ir="1">{x.sig}</button><button type="button" data-cerrar>{x.cerrar}</button></div>
 </dialog>
 <style>
@@ -14,10 +15,10 @@ const g = await Promise.all(imagenes.map(async i => ({ ...i, grande: (await getI
 .galeria a{display:block;position:relative;background:#fff;border-radius:var(--r);padding:clamp(8px,1.3vw,18px);box-shadow:var(--sombra)}
 /* El icono va arriba: abajo a la derecha suele estar Chispa. */
 .galeria span{position:absolute;right:10px;top:10px;width:38px;height:38px;display:grid;place-items:center;background:var(--salvia);color:var(--oscuro);border-radius:50%}
-dialog{border:0;border-radius:18px;padding:clamp(12px,2vw,22px);background:#fff;color:var(--carbon);width:min(94vw,calc(100dvh - 190px));min-width:min(94vw,300px);max-width:none;max-height:none}dialog::backdrop{background:rgb(70 55 46/.78)}
-figure{margin:0}dialog img{width:100%;aspect-ratio:1;object-fit:contain}figcaption{text-align:center;margin:8px 0 12px;font-size:16px;min-height:1.6em}
-dialog div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--carbon);background:none;color:var(--oscuro);font:600 16px var(--titulo);cursor:pointer}button:hover{background:var(--salvia-claro)}
-@media(max-width:700px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.galeria span{width:28px;height:28px;right:5px;top:5px}}
+dialog{border:0;border-radius:18px;padding:clamp(12px,2vw,22px);background:#fff;color:var(--carbon);width:min(94vw,calc((100dvh - 260px)*.877));min-width:min(94vw,300px);max-width:none;max-height:none}dialog::backdrop{background:rgb(70 55 46/.78)}
+figure{margin:0}dialog img{width:100%;aspect-ratio:1000/1140;object-fit:contain}figcaption{text-align:center;margin:8px 0 12px;font-size:16px;min-height:1.6em}
+.compra-g{margin-bottom:12px}dialog div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--carbon);background:none;color:var(--oscuro);font:600 16px var(--titulo);cursor:pointer}button:hover{background:var(--salvia-claro)}
+@media(max-width:700px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.galeria li:first-child:nth-last-child(odd){grid-column:1/-1}.galeria span{width:28px;height:28px;right:5px;top:5px}}
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('.galeria').forEach(u => {

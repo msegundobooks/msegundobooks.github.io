@@ -1,7 +1,7 @@
 ---
 // Orden acordado: presentación y compra → interior → muestra gratuita → cierre con compra.
 import { Image } from 'astro:assets'; import Base from '../layouts/Base.astro'; import BotonAmazon from '../components/BotonAmazon.astro'; import Galeria from '../components/Galeria.astro'; import MuestraPdf from '../components/Muestra.astro';
-import { t, img } from '../i18n'; import { url, urlLibro } from '../i18n/rutas'; import { libros } from '../data/libros'; import { ediciones } from '../data/ediciones'; import { muestras } from '../data/muestras';
+import { t, img, interior } from '../i18n'; import { url, urlLibro } from '../i18n/rutas'; import { libros } from '../data/libros'; import { ediciones } from '../data/ediciones'; import { muestras } from '../data/muestras';
 const { idioma, urls, libro } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string>; libro: string }; const x = t[idioma], f = x.ficha;
 const l = libros.find(b => b.id === libro)!, eds = ediciones.filter(e => e.libro === libro).sort((a, b) => +(b.idioma === idioma) - +(a.idioma === idioma)), ini = eds[0];
 const otros = libros.filter(b => b.id !== libro).slice(0, 3); const abs = (u: string) => new URL(u, Astro.site).href;
@@ -27,7 +27,11 @@ const datos = [
       </div>
     </section>
     <section class="sec salvia"><div class="ancho"><div class="cab"><h2>{f.dentro}</h2><p class="intro">{f.dentroP}</p></div>
-      <Galeria imagenes={l.galeria} {idioma} libro={l.id} />
+      {eds.map(e => { const r = ajena ? idioma : e.idioma; return <div data-ed={e.id} hidden={e !== ini}>
+        <Galeria imagenes={l.galeria.map(g => ({ ...g, imagen: interior(g.imagen, r) }))} {idioma} libro={l.id}><BotonAmazon edicion={e} {idioma} ajena={ajena} /></Galeria>
+        <h3 class="mas">{l.mosaicoTitulo[idioma]}</h3>
+        <ul class="mosaico">{l.mosaico.map(m => <li><img src={img(interior(m, r)).src} width="320" height="320" alt="" loading="lazy" /></li>)}</ul>
+      </div>; })}
       {l.id === 'aventuras' && <figure><Image src={img('marca/foto-antes-despues.jpg')} alt={f.fotoAlt} widths={[500, 900, 1600]} sizes="(max-width:900px) 90vw, 900px" /><figcaption>{f.foto}</figcaption></figure>}
     </div></section>
     {muestras.some(m => m.libro === l.id) && <section class="sec blanca"><div class="ancho">{muestras.filter(m => m.libro === l.id).map(m => { const e = eds.find(e => e.idioma === m.idioma)!; return <div data-ed={e.id} hidden={e !== ini}><MuestraPdf muestra={m} {idioma} /></div>; })}</div></section>}
@@ -46,6 +50,7 @@ h1{font-size:clamp(32px,3.7vw,50px)}
 .compra :global(.boton){min-width:min(100%,280px)}
 .des{margin-bottom:14px}.ven{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px}.ven li{padding-left:32px;position:relative}.ven li::before{content:"";position:absolute;left:0;top:.28em;width:20px;height:20px;border-radius:50%;background:var(--salvia) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2346372E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media(min-width:821px){.portada{position:sticky;top:110px}}
+.mas{margin:clamp(36px,4vw,56px) 0 20px}.mosaico{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}.mosaico img{width:100%;background:#fff;border-radius:10px}@media(max-width:700px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}}
 figure{margin:clamp(40px,5vw,72px) auto 0;max-width:900px}figure img{border-radius:var(--r)}figcaption{margin-top:12px}
 .solo{margin-top:10px;font-weight:700}
 .cierre{background:var(--salvia)}.cierre>.ancho{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}.mini img{border-radius:8px;box-shadow:0 14px 34px rgb(89 72 61/.28)}

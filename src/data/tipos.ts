@@ -8,7 +8,10 @@ export interface Libro {
   titulo: Texto; idiomaTitulo: Record<Idioma, Idioma>;
   subtitulo: Texto; resumen: Texto; descripcion: Record<Idioma, string[]>; ventajas: Record<Idioma, string[]>;
   edad: Texto; dibujos: number; paginas: number; medidas: Texto;
-  galeria: { imagen: string; alt: Texto; foto?: boolean }[];
+  /** Los 3 dibujos de la muestra. Ruta sin extensión: en inglés se usa el archivo acabado en -en. */
+  galeria: { imagen: string; alt: Texto }[];
+  /** Miniaturas de 320 px que no se amplían. */
+  mosaico: string[]; mosaicoTitulo: Texto;
 }
 export interface Edicion { id: string; libro: string; idioma: Idioma; titulo: string; asin: string; tienda: string; url: string; portada: string; isbn?: string }
 export interface Muestra { id: string; libro: string; idioma: Idioma; pdf: string; previa: string; paginas: number; laminas: number }

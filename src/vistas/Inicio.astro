@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets'; import Base from '../layouts/Base.astro'; import TarjetaLibro from '../components/TarjetaLibro.astro'; import Redes from '../components/Redes.astro';
-import { t, img } from '../i18n'; import { url, urlLibro } from '../i18n/rutas'; import { libros } from '../data/libros'; import { personajes } from '../data/personajes';
+import { t, img, interior } from '../i18n'; import { url, urlLibro } from '../i18n/rutas'; import { libros } from '../data/libros'; import { personajes } from '../data/personajes';
 const { idioma, urls } = Astro.props as { idioma: 'es' | 'en'; urls: Record<'es' | 'en', string> }; const x = t[idioma];
 const mirar = [['aventuras', 0], ['oficios', 0], ['aventuras', 2], ['oficios', 2]].map(([id, n]) => { const l = libros.find(l => l.id === id)!; return { l, g: l.galeria[n as number] }; });
 ---
@@ -15,7 +15,7 @@ const mirar = [['aventuras', 0], ['oficios', 0], ['aventuras', 2], ['oficios', 2
   <section class="sec salvia"><div class="ancho"><h2 class="cab">{x.pers.h}</h2>
     <ul class="cuatro">{personajes.map(p => <li><a href={url('personajes', idioma) + '#' + p.id}><Image src={img(p.retrato)} alt="" widths={[240, 420]} sizes="(max-width:700px) 42vw, 250px" /><h3>{p.nombre}</h3></a><p>{p.frase[idioma]}</p></li>)}</ul></div></section>
   <section class="sec"><div class="ancho"><div class="cab"><h2>{x.dentro.h}</h2><p class="intro">{x.dentro.p}</p></div>
-    <ul class="mirar">{mirar.map(({ l, g }) => <li><a href={urlLibro(l.id, idioma)}><Image src={img(g.imagen)} alt={g.alt[idioma]} widths={[320, 520, 800]} sizes="(max-width:700px) 44vw, 290px" /><span>{x.dentro.de} <span lang={l.idiomaTitulo[idioma]}>{l.titulo[idioma]}</span></span></a></li>)}</ul>
+    <ul class="mirar">{mirar.map(({ l, g }) => <li><a href={urlLibro(l.id, idioma)}><Image src={img(interior(g.imagen, idioma))} alt={g.alt[idioma]} widths={[320, 520, 800]} sizes="(max-width:700px) 44vw, 290px" /><span>{x.dentro.de} <span lang={l.idiomaTitulo[idioma]}>{l.titulo[idioma]}</span></span></a></li>)}</ul>
     <div class="acciones"><a class="boton suave" href={url('libros', idioma)}>{x.hero.a}</a></div></div></section>
   <section class="sec blanca"><div class="ancho social"><Image src={img('marca/foto-portada.jpg')} alt={x.redes.alt} widths={[420, 700, 1060]} sizes="(max-width:800px) 88vw, 540px" /><div><h2>{x.redes.h}</h2><p class="intro">{x.redes.p}</p><Redes /></div></div></section>
   <section class="sec cierre"><div class="ancho"><Image src={img('marca/grupo-linea.png')} alt="" widths={[600, 1000]} sizes="(max-width:700px) 80vw, 560px" /><h2>{x.cierre.h}</h2><p class="intro">{x.cierre.p}</p><div class="acciones"><a class="boton noche" href={url('libros', idioma)}>{x.cierre.a}</a></div></div></section>

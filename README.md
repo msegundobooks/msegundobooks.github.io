@@ -44,6 +44,7 @@ Pon estos enlaces en los perfiles y publicaciones, cambiando `instagram` por la 
 - **Libro nuevo:** `src/data/libros.ts`, `ediciones.ts` (ASIN y enlace) y `muestras.ts` (PDF). La ficha, el catálogo y el sitemap se crean solos.
 - **Colecciones:** `src/data/colecciones.ts`. **Personajes:** `personajes.ts`. **Redes y correo:** `redes.ts`.
 - **Lema y textos:** `src/i18n/es.ts` y `en.ts`. **Colores y letras:** `src/styles/global.css`.
+- **Dibujos del interior:** 3 grandes, los mismos que el PDF, y 4 miniaturas por libro, en `src/assets/interior`. En inglés, el archivo acaba en `-en`.
 - **Imágenes:** `src/assets`. **PDF:** `public/muestras/es` y `en`.
 - **Dirección de la web:** `site` en `astro.config.mjs`.
 

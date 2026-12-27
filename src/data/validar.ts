@@ -7,7 +7,7 @@ const recurso = (r: string, de: string) => debe(existsSync('src/assets/' + r), `
 for (const l of libros) {
   debe(colecciones.some(c => c.id === l.coleccion), `${l.id}: la colección ${l.coleccion} no existe`);
   debe(ediciones.some(e => e.libro === l.id), `${l.id}: no tiene ninguna edición`);
-  l.galeria.forEach(g => recurso(g.imagen, l.id));
+  [...l.galeria.map(g => g.imagen), ...l.mosaico].forEach(r => { recurso(r + '.jpg', l.id); recurso(r + '-en.jpg', l.id); });
 }
 for (const e of ediciones) {
   debe(libros.some(l => l.id === e.libro), `${e.id}: el libro ${e.libro} no existe`);
