@@ -7,7 +7,7 @@ Astro + TypeScript. Web estática en español e inglés, publicada en GitHub Pag
 2. En GitHub, abre el repositorio `msegundobooks.github.io`. Entra en **Settings > Pages** y, en **Source**, elige **GitHub Actions**.
 3. Vuelve a **Code**, pulsa **Add file > Upload files** y arrastra todo lo que hay dentro de la carpeta descomprimida (no la carpeta). Pulsa **Commit changes**.
 4. Comprueba que en la lista aparece la carpeta `.github`. Si no se ha subido: **Add file > Create new file**, escribe como nombre `.github/workflows/publicar.yml`, pega el contenido de ese archivo y guarda.
-5. En la pestaña **Actions** verás "Publicar en GitHub Pages". Con la marca verde, la web está en https://msegundobooks.github.io
+5. En la pestaña **Actions** verás "Publicar en GitHub Pages". Con la marca verde, la web está en https://msegundobooks.com
 
 **Para publicar cambios después:** sube el archivo modificado al mismo sitio. La web se vuelve a generar sola. Si algo está mal, Actions muestra una marca roja y sigue publicada la versión anterior.
 
@@ -34,11 +34,11 @@ Los clics repetidos de una misma visita se cuentan una vez. Un clic en Amazon no
 1. Abre la web publicada en una ventana normal, sin bloqueador de anuncios.
 2. Visita `/es/`, `/en/` y las fichas. Cambia de edición y pulsa una muestra, un botón de Amazon y una red.
 3. Abre `https://msegundo.goatcounter.com`: deben aparecer las páginas y los eventos de la tabla. Puede tardar unos segundos.
-4. Para dejar de contar tus visitas, abre una vez `https://msegundobooks.github.io/es/#toggle-goatcounter` en cada navegador tuyo. Es el único caso en que se guarda algo en el navegador, y solo en el tuyo.
+4. Para dejar de contar tus visitas, abre una vez `https://msegundobooks.com/es/#toggle-goatcounter` en cada navegador tuyo. Es el único caso en que se guarda algo en el navegador, y solo en el tuyo.
 
 ### Saber de qué red llega cada visita
 Pon estos enlaces en los perfiles y publicaciones, cambiando `instagram` por la red:
-`https://msegundobooks.github.io/es/libros/grandes-aventuras/?utm_source=instagram&utm_campaign=perfil`
+`https://msegundobooks.com/es/libros/grandes-aventuras/?utm_source=instagram&utm_campaign=perfil`
 
 ## 3. Dónde se cambia cada cosa
 - **Libro nuevo:** `src/data/libros.ts`, `ediciones.ts` (ASIN y enlace) y `muestras.ts` (PDF). La ficha, el catálogo y el sitemap se crean solos.
